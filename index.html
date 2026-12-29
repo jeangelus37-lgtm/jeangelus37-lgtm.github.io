@@ -1,1 +1,738 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1224">
+<meta name="description" content="Portfolio professionnel de Gelus : assistance virtuelle, Microsoft Excel, Word, saisie de données, rédaction et support technique biomédical.">
+<title>Gelus | Freelance Professional Portfolio</title>
+
+<!-- Font Awesome : logos et icônes -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root {
+  --navy:#0b1224;
+  --navy2:#14264a;
+  --blue:#2563eb;
+  --cyan:#38d9ef;
+  --bg:#f5f7fb;
+  --white:#fff;
+  --text:#172033;
+  --muted:#64748b;
+  --line:#e6ebf2;
+  --shadow:0 12px 35px rgba(15,23,42,.07);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+a {text-decoration:none;color:inherit}
+button {font:inherit}
+.container {width:min(1120px,90%);margin:auto}
+
+/* HEADER */
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(11,18,36,.97);
+  color:white;
+  border-bottom:1px solid #ffffff15;
+}
+.nav {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+.logo span {color:var(--cyan)}
+.nav-links {
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+.nav-links a {
+  color:#cbd5e1;
+  font-size:13px;
+  transition:.2s;
+}
+.nav-links a:hover {color:var(--cyan)}
+.language-btn {
+  border:1px solid #38d9ef80;
+  background:#38d9ef15;
+  color:var(--cyan);
+  padding:8px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:800;
+}
+
+/* HERO */
+.hero {
+  color:white;
+  background:
+    radial-gradient(circle at 80% 20%,#2563eb45,transparent 32%),
+    linear-gradient(135deg,#0b1224,#14264a);
+  padding:100px 0;
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.35fr .8fr;
+  gap:65px;
+  align-items:center;
+}
+.eyebrow {
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+.hero h1 {
+  font-size:clamp(38px,5vw,60px);
+  line-height:1.13;
+  letter-spacing:-2px;
+  margin-bottom:22px;
+}
+.hero h1 span {color:var(--cyan)}
+.hero-desc {
+  color:#cbd5e1;
+  max-width:600px;
+  font-size:16px;
+  margin-bottom:30px;
+}
+.actions {display:flex;gap:13px;flex-wrap:wrap}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 20px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:14px;
+  transition:.2s;
+}
+.btn-primary {
+  background:var(--cyan);
+  color:#071426;
+}
+.btn-primary:hover {transform:translateY(-3px)}
+.btn-outline {
+  border:1px solid #94a3b8;
+  color:white;
+}
+.btn-outline:hover {background:#ffffff12}
+.portrait-wrap {
+  width:min(290px,80%);
+  margin:auto;
+  position:relative;
+}
+.portrait-wrap:before {
+  content:"";
+  position:absolute;
+  inset:-13px;
+  border:2px solid var(--cyan);
+  border-radius:23px;
+  transform:rotate(5deg);
+}
+.portrait {
+  position:relative;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border-radius:18px;
+  border:4px solid #ffffff20;
+  background:#1e3154;
+}
+.photo-caption {
+  text-align:center;
+  font-size:12px;
+  color:#aebed4;
+  margin-top:22px;
+}
+
+/* GENERAL SECTIONS */
+section {padding:85px 0}
+.section-heading {
+  text-align:center;
+  margin-bottom:42px;
+}
+.section-heading h2 {
+  font-size:clamp(27px,4vw,38px);
+  letter-spacing:-1px;
+}
+.section-heading p {
+  color:var(--muted);
+  margin-top:9px;
+  font-size:14px;
+}
+.section-heading .eyebrow {margin-bottom:7px}
+
+/* ABOUT */
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+.about-card {
+  background:white;
+  border-radius:15px;
+  padding:30px;
+  box-shadow:var(--shadow);
+}
+.about-card h3 {font-size:21px;margin-bottom:14px}
+.about-card p {font-size:14px;color:var(--muted)}
+.facts {display:grid;gap:13px}
+.fact {
+  background:white;
+  padding:17px 20px;
+  border:1px solid var(--line);
+  border-radius:11px;
+}
+.fact strong {
+  display:block;
+  color:var(--blue);
+  font-size:12px;
+  text-transform:uppercase;
+  margin-bottom:3px;
+}
+.fact span {font-size:14px;color:var(--muted)}
+
+/* SKILLS */
+.skills-section,.projects-section {background:#edf2fa}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:25px;
+  transition:.25s;
+}
+.card:hover {
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
+}
+.icon-box {
+  width:52px;
+  height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:13px;
+  background:#eff6ff;
+  margin-bottom:17px;
+  font-size:26px;
+}
+.excel {color:#107c41;background:#e9f7ef}
+.word {color:#185abd;background:#eaf2ff}
+.pdf {color:#dc2626;background:#fff0f0}
+.web {color:#2563eb;background:#eff6ff}
+.write {color:#7c3aed;background:#f3eefe}
+.tech {color:#0e7490;background:#e7f8fb}
+.check-icon {color:#0f766e;background:#e7f8f2}
+.card h3 {font-size:17px;margin-bottom:8px}
+.card p {font-size:13px;color:var(--muted)}
+
+/* EXPERIENCE */
+.experience-box {
+  max-width:850px;
+  margin:auto;
+  padding:32px;
+  background:white;
+  border-radius:13px;
+  border-left:4px solid var(--blue);
+  box-shadow:var(--shadow);
+}
+.experience-box h3 {margin-bottom:10px}
+.experience-box p,.experience-box li {
+  color:var(--muted);
+  font-size:14px;
+}
+.experience-box ul {padding-left:20px;margin-top:15px}
+
+/* PROJECTS */
+.project-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:25px;
+}
+.project-icon {
+  font-size:24px;
+  color:var(--blue);
+  margin-bottom:15px;
+}
+.project-card h3 {font-size:17px;margin-bottom:8px}
+.project-card p {font-size:13px;color:var(--muted)}
+.demo-tag {
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:5px;
+  background:#e0f2fe;
+  color:#075985;
+  font-size:11px;
+  font-weight:800;
+  margin-top:16px;
+}
+
+/* SERVICES */
+.services {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  max-width:900px;
+  margin:auto;
+}
+.service {
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+  padding:19px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:11px;
+}
+.service-icon {
+  font-size:20px;
+  color:var(--blue);
+  min-width:25px;
+}
+.service h3 {font-size:14px}
+.service p {font-size:12px;color:var(--muted)}
+
+/* CONTACT */
+.contact {
+  background:linear-gradient(135deg,#0b1224,#14264a);
+  color:white;
+  text-align:center;
+  padding:80px 0;
+}
+.contact h2 {font-size:36px;margin-bottom:12px}
+.contact p {color:#cbd5e1;margin-bottom:25px}
+.email {
+  display:block;
+  color:var(--cyan);
+  margin-top:20px;
+  font-size:15px;
+}
+.social-note {
+  color:#94a3b8;
+  font-size:12px;
+  margin-top:15px;
+}
+
+/* FOOTER */
+footer {
+  background:#070d1b;
+  color:#94a3b8;
+  text-align:center;
+  padding:23px;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:760px) {
+  .nav {
+    padding:13px 0;
+    flex-wrap:wrap;
+  }
+  .nav-links {
+    order:3;
+    width:100%;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:13px;
+  }
+  .nav-links a {font-size:12px}
+  .hero {padding:65px 0}
+  .hero-grid {grid-template-columns:1fr;text-align:center;gap:45px}
+  .hero-desc {margin:0 auto 25px}
+  .actions {justify-content:center}
+  .portrait-wrap {width:205px}
+  section {padding:60px 0}
+  .about-grid {grid-template-columns:1fr}
+  .cards {grid-template-columns:1fr 1fr}
+  .services {grid-template-columns:1fr}
+}
+@media(max-width:440px) {
+  .cards {grid-template-columns:1fr}
+  .hero h1 {font-size:37px}
+  .contact h2 {font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+  <a class="logo" href="#">GELUS<span>.</span></a>
+
+  <nav class="nav-links">
+    <a href="#about" data-fr="Profil" data-en="Profile">Profil</a>
+    <a href="#skills" data-fr="Compétences" data-en="Skills">Compétences</a>
+    <a href="#experience" data-fr="Expérience" data-en="Experience">Expérience</a>
+    <a href="#projects" data-fr="Projets" data-en="Projects">Projets</a>
+    <a href="#services" data-fr="Services" data-en="Services">Services</a>
+    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+  </nav>
+
+  <button class="language-btn" onclick="toggleLanguage()">EN</button>
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+<div class="container hero-grid">
+
+<div>
+  <div class="eyebrow" data-fr="Portfolio professionnel" data-en="Professional portfolio">Portfolio professionnel</div>
+
+  <h1>
+    <span data-fr="Des services fiables." data-en="Reliable services.">Des services fiables.</span><br>
+    <span data-fr="Un travail soigné." data-en="Quality work.">Un travail soigné.</span>
+  </h1>
+
+  <p class="hero-desc"
+  data-fr="Assistant freelance en saisie de données, organisation documentaire et rédaction. Je combine rigueur professionnelle, compétences numériques et expérience technique biomédicale."
+  data-en="Freelance assistant specializing in data entry, document organization and writing. I combine professional attention to detail, digital skills and biomedical technical experience.">
+  Assistant freelance en saisie de données, organisation documentaire et rédaction. Je combine rigueur professionnelle, compétences numériques et expérience technique biomédicale.
+  </p>
+
+  <div class="actions">
+    <a href="#contact" class="btn btn-primary">
+      <i class="fa-solid fa-paper-plane"></i>
+      <span data-fr="Discutons de votre projet" data-en="Let's discuss your project">Discutons de votre projet</span>
+    </a>
+    <a href="#projects" class="btn btn-outline">
+      <i class="fa-solid fa-folder-open"></i>
+      <span data-fr="Voir mes projets" data-en="View my projects">Voir mes projets</span>
+    </a>
+  </div>
+</div>
+
+<div>
+  <div class="portrait-wrap">
+    <img class="portrait" src="profile.jpg" alt="Portrait professionnel de Gelus">
+  </div>
+  <p class="photo-caption" data-fr="Profil freelance indépendant" data-en="Independent freelance profile">Profil freelance indépendant</p>
+</div>
+
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+
+<div class="section-heading">
+  <div class="eyebrow" data-fr="Qui suis-je ?" data-en="Who am I?">Qui suis-je ?</div>
+  <h2 data-fr="À propos de moi" data-en="About me">À propos de moi</h2>
+</div>
+
+<div class="about-grid">
+  <div class="about-card">
+    <h3 data-fr="Rigueur, organisation et engagement." data-en="Accuracy, organization and commitment.">Rigueur, organisation et engagement.</h3>
+    <p data-fr="Titulaire d'une Licence professionnelle en génie biomédical de l'Université de Mahajanga, j'ai développé une expérience pratique dans l'environnement technique des dispositifs médicaux. En parallèle, je développe mes activités de services numériques pour accompagner les particuliers et les entreprises dans leurs tâches."
+    data-en="I hold a professional bachelor's degree in biomedical engineering from the University of Mahajanga. I have developed practical experience in the technical field of medical devices. I am also building my digital service activities to support individuals and businesses with their tasks.">
+    Titulaire d'une Licence professionnelle en génie biomédical de l'Université de Mahajanga, j'ai développé une expérience pratique dans l'environnement technique des dispositifs médicaux. En parallèle, je développe mes activités de services numériques pour accompagner les particuliers et les entreprises dans leurs tâches.
+    </p>
+  </div>
+
+  <div class="facts">
+    <div class="fact">
+      <strong data-fr="Formation" data-en="Education">Formation</strong>
+      <span data-fr="Licence professionnelle en génie biomédical" data-en="Professional Bachelor's Degree in Biomedical Engineering">Licence professionnelle en génie biomédical</span>
+    </div>
+    <div class="fact">
+      <strong data-fr="Localisation" data-en="Location">Localisation</strong>
+      <span>Madagascar</span>
+    </div>
+    <div class="fact">
+      <strong data-fr="Langues" data-en="Languages">Langues</strong>
+      <span>Français · English</span>
+    </div>
+    <div class="fact">
+      <strong data-fr="Domaines" data-en="Fields">Domaines</strong>
+      <span>Digital Services · Biomedical Technology</span>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+<div class="container">
+
+<div class="section-heading">
+  <div class="eyebrow" data-fr="Ce que je sais faire" data-en="What I can do">Ce que je sais faire</div>
+  <h2 data-fr="Compétences professionnelles" data-en="Professional skills">Compétences professionnelles</h2>
+  <p data-fr="Des compétences pratiques au service de vos besoins." data-en="Practical skills to support your needs.">Des compétences pratiques au service de vos besoins.</p>
+</div>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="icon-box excel"><i class="fa-solid fa-file-excel"></i></div>
+    <h3>Microsoft Excel</h3>
+    <p data-fr="Saisie, organisation, tableaux et nettoyage de données." data-en="Data entry, organization, spreadsheets and data cleaning.">Saisie, organisation, tableaux et nettoyage de données.</p>
+  </div>
+
+  <div class="card">
+    <div class="icon-box word"><i class="fa-solid fa-file-word"></i></div>
+    <h3>Microsoft Word</h3>
+    <p data-fr="Mise en page, structuration et formatage de documents." data-en="Document layout, structuring and formatting.">Mise en page, structuration et formatage de documents.</p>
+  </div>
+
+  <div class="card">
+    <div class="icon-box pdf"><i class="fa-solid fa-file-pdf"></i></div>
+    <h3>PDF Conversion</h3>
+    <p data-fr="Conversion et organisation de documents PDF, Word et Excel." data-en="Conversion and organization of PDF, Word and Excel documents.">Conversion et organisation de documents PDF, Word et Excel.</p>
+  </div>
+
+  <div class="card">
+    <div class="icon-box web"><i class="fa-solid fa-magnifying-glass"></i></div>
+    <h3>Web Research</h3>
+    <p data-fr="Recherche d'informations et synthèse organisée." data-en="Information research and organized summaries.">Recherche d'informations et synthèse organisée.</p>
+  </div>
+
+  <div class="card">
+    <div class="icon-box write"><i class="fa-solid fa-pen-to-square"></i></div>
+    <h3 data-fr="Rédaction" data-en="Writing">Rédaction</h3>
+    <p data-fr="Rédaction et correction de contenus simples en français et en anglais." data-en="Writing and proofreading simple content in French and English.">Rédaction et correction de contenus simples en français et en anglais.</p>
+  </div>
+
+  <div class="card">
+    <div class="icon-box tech"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+    <h3>Biomedical Technical Support</h3>
+    <p data-fr="Connaissances pratiques en diagnostic et maintenance de dispositifs médicaux." data-en="Practical knowledge of medical device troubleshooting and maintenance.">Connaissances pratiques en diagnostic et maintenance de dispositifs médicaux.</p>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<div class="container">
+
+<div class="section-heading">
+  <div class="eyebrow" data-fr="Mon parcours" data-en="My background">Mon parcours</div>
+  <h2 data-fr="Expérience professionnelle" data-en="Professional experience">Expérience professionnelle</h2>
+</div>
+
+<div class="experience-box">
+  <h3 data-fr="Technicien en environnement biomédical" data-en="Biomedical Technical Environment">Technicien en environnement biomédical</h3>
+  <p data-fr="Expérience pratique dans le suivi technique et la maintenance de dispositifs médicaux."
+  data-en="Practical experience in technical support and medical device maintenance.">
+  Expérience pratique dans le suivi technique et la maintenance de dispositifs médicaux.
+  </p>
+  <ul>
+    <li data-fr="Contrôle et diagnostic de dispositifs médicaux." data-en="Medical device inspection and troubleshooting.">Contrôle et diagnostic de dispositifs médicaux.</li>
+    <li data-fr="Maintenance et suivi technique des équipements." data-en="Equipment maintenance and technical follow-up.">Maintenance et suivi technique des équipements.</li>
+    <li data-fr="Assistance et explications techniques aux utilisateurs." data-en="Technical assistance and user guidance.">Assistance et explications techniques aux utilisateurs.</li>
+  </ul>
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+<div class="container">
+
+<div class="section-heading">
+  <div class="eyebrow" data-fr="Exemples de réalisation" data-en="Work samples">Exemples de réalisation</div>
+  <h2 data-fr="Projets de démonstration" data-en="Demonstration projects">Projets de démonstration</h2>
+  <p data-fr="Exemples créés pour présenter mes méthodes de travail, et non des commandes clients."
+  data-en="Samples created to demonstrate my working methods, not paid client assignments.">
+  Exemples créés pour présenter mes méthodes de travail, et non des commandes clients.
+  </p>
+</div>
+
+<div class="cards">
+
+  <div class="project-card">
+    <div class="project-icon"><i class="fa-solid fa-file-excel"></i></div>
+    <h3>Excel Data Entry</h3>
+    <p data-fr="Exemple de tableau de saisie avec colonnes structurées et données organisées."
+    data-en="Sample data-entry spreadsheet with structured columns and organized information.">
+    Exemple de tableau de saisie avec colonnes structurées et données organisées.
+    </p>
+    <span class="demo-tag" data-fr="Projet de démonstration" data-en="Demo project">Projet de démonstration</span>
+  </div>
+
+  <div class="project-card">
+    <div class="project-icon"><i class="fa-solid fa-filter-circle-check"></i></div>
+    <h3>Data Cleaning</h3>
+    <p data-fr="Exemple de correction de doublons, d'organisation et de nettoyage de données."
+    data-en="Sample duplicate correction, organization and data cleaning.">
+    Exemple de correction de doublons, d'organisation et de nettoyage de données.
+    </p>
+    <span class="demo-tag" data-fr="Projet de démonstration" data-en="Demo project">Projet de démonstration</span>
+  </div>
+
+  <div class="project-card">
+    <div class="project-icon"><i class="fa-solid fa-file-pdf"></i></div>
+    <h3>PDF to Word / Excel</h3>
+    <p data-fr="Exemple de transfert de contenu et de mise en forme documentaire."
+    data-en="Sample content transfer and document formatting.">
+    Exemple de transfert de contenu et de mise en forme documentaire.
+    </p>
+    <span class="demo-tag" data-fr="Projet de démonstration" data-en="Demo project">Projet de démonstration</span>
+  </div>
+
+  <div class="project-card">
+    <div class="project-icon"><i class="fa-solid fa-file-medical"></i></div>
+    <h3>Technical Writing</h3>
+    <p data-fr="Exemple de fiche informative sur un équipement médical."
+    data-en="Sample information sheet about a medical device.">
+    Exemple de fiche informative sur un équipement médical.
+    </p>
+    <span class="demo-tag" data-fr="Projet de démonstration" data-en="Demo project">Projet de démonstration</span>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+
+<div class="section-heading">
+  <div class="eyebrow" data-fr="Comment puis-je vous aider ?" data-en="How can I help you?">Comment puis-je vous aider ?</div>
+  <h2 data-fr="Services proposés" data-en="Services offered">Services proposés</h2>
+</div>
+
+<div class="services">
+
+  <div class="service">
+    <div class="service-icon"><i class="fa-solid fa-keyboard"></i></div>
+    <div>
+      <h3>Data Entry</h3>
+      <p data-fr="Saisie et organisation de données." data-en="Data entry and organization.">Saisie et organisation de données.</p>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-icon"><i class="fa-solid fa-file-word"></i></div>
+    <div>
+      <h3>Excel & Word</h3>
+      <p data-fr="Création et formatage de documents." data-en="Document creation and formatting.">Création et formatage de documents.</p>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-icon"><i class="fa-solid fa-file-pdf"></i></div>
+    <div>
+      <h3>PDF Conversion</h3>
+      <p data-fr="Conversion de PDF vers Word ou Excel." data-en="PDF conversion to Word or Excel.">Conversion de PDF vers Word ou Excel.</p>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
+    <div>
+      <h3>Web Research</h3>
+      <p data-fr="Recherche et collecte d'informations." data-en="Research and information gathering.">Recherche et collecte d'informations.</p>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
+    <div>
+      <h3>Writing Assistance</h3>
+      <p data-fr="Aide à la rédaction et correction de textes simples." data-en="Writing assistance and proofreading for simple texts.">Aide à la rédaction et correction de textes simples.</p>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+    <div>
+      <h3>Technical Documentation</h3>
+      <p data-fr="Organisation de fiches et documents techniques." data-en="Organization of technical sheets and documents.">Organisation de fiches et documents techniques.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container">
+
+<div class="eyebrow" data-fr="Entrons en contact" data-en="Get in touch">Entrons en contact</div>
+
+<h2 data-fr="Un projet en tête ?" data-en="Have a project in mind?">Un projet en tête ?</h2>
+
+<p data-fr="Parlons de vos besoins et voyons comment je peux vous accompagner."
+data-en="Let's discuss your needs and see how I can support you.">
+Parlons de vos besoins et voyons comment je peux vous accompagner.
+</p>
+
+<a class="btn btn-primary" href="mailto:jeangelus37@gmail.com">
+<i class="fa-solid fa-envelope"></i>
+<span data-fr="M'envoyer un e-mail" data-en="Send me an email">M'envoyer un e-mail</span>
+</a>
+
+<a class="email" href="mailto:jeangelus37@gmail.com">jeangelus37@gmail.com</a>
+
+<p class="social-note" data-fr="Disponible pour discuter de projets freelance à distance."
+data-en="Available to discuss remote freelance projects.">
+Disponible pour discuter de projets freelance à distance.
+</p>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+  © 2026 Gelus · Professional Freelance Portfolio · Madagascar
+</div>
+</footer>
+
+<script>
+let currentLanguage = "fr";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "fr" ? "en" : "fr";
+
+  document.querySelectorAll("[data-fr][data-en]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + currentLanguage);
+  });
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelector(".language-btn").textContent =
+    currentLanguage === "fr" ? "EN" : "FR";
+}
+</script>
+
+</body>
+</html>
